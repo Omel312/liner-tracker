@@ -264,7 +264,7 @@ table.rotmx th.mxu{text-align:center;}
   <div class="hero">
     <div class="bar"></div>
     <h1>Liner Tracker — Asia ⇄ US gateway schedule</h1>
-    <div class="sub">Empire · America · Lone Star Express · Chinook &nbsp;|&nbsp; data as of <b id="updated">loading…</b> &nbsp;|&nbsp; manually refreshed snapshot</div>
+    <div class="sub">Empire · America · Lone Star Express &nbsp;|&nbsp; data as of <b id="updated">loading…</b> &nbsp;|&nbsp; manually refreshed snapshot</div>
   </div>
 
   <div id="congestion"></div>
@@ -288,7 +288,7 @@ table.rotmx th.mxu{text-align:center;}
         <button data-svc="EM">Empire</button>
         <button data-svc="AM">America</button>
         <button data-svc="LS">Lone Star</button>
-        <button data-svc="CH">Chinook</button>
+        
       </div>
     </div>
     <div>
@@ -310,7 +310,7 @@ table.rotmx th.mxu{text-align:center;}
         <span><i style="background:#0e7c8b"></i>Empire</span>
         <span><i style="background:#4a52b0"></i>America</span>
         <span><i style="background:#c07a1e"></i>Lone Star</span>
-        <span><i style="background:#2e7d4f"></i>Chinook</span>
+        
         <span id="mapcount"></span>
       </span>
     </div>
@@ -328,9 +328,9 @@ table.rotmx th.mxu{text-align:center;}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-const SVCS=["EM","AM","LS","CH"];
-const SVCNAME={EM:"Empire",AM:"America",LS:"Lone Star Express",CH:"Chinook"};
-const SVCCOLOR={EM:"#0e7c8b",AM:"#4a52b0",LS:"#c07a1e",CH:"#2e7d4f"};
+const SVCS=["EM","AM","LS"];
+const SVCNAME={EM:"Empire",AM:"America",LS:"Lone Star Express"};
+const SVCCOLOR={EM:"#0e7c8b",AM:"#4a52b0",LS:"#c07a1e"};
 let DATA={}, curSvc="ALL", curDir="ALL", map=null, markerLayer=null;
 let PREV=null, CHANGES={}, CHANGELIST=[], notifOpen=false, CONGLIST=[];
 let OMITS={}, OMITLIST=[], PHASEOUT=[], PHASEMAP={}, SNAPSHOT='';
@@ -343,9 +343,7 @@ const ROTATION={
  AM:{asiaOut:[{c:'THLCH',n:'Laem Chabang'},{c:'CNYTN',n:'Yantian'},{c:'VNHPH',n:'Haiphong'},{c:'VNVUT',n:'Vung Tau'},{c:'SGSIN',n:'Singapore'},{c:'USNYC',n:'New York'}],
      usOut:[{c:'USBAL',n:'Baltimore'},{c:'USORF',n:'Norfolk'}]},
  LS:{asiaOut:[{c:'VNVUT',n:'Vung Tau'},{c:'CNYTN',n:'Yantian'},{c:'CNNGB',n:'Ningbo'},{c:'CNSHA',n:'Shanghai'},{c:'KRPUS',n:'Busan'}],
-     usOut:[{c:'USHOU',n:'Houston'},{c:'USMOB',n:'Mobile'},{c:'USTPA',n:'Tampa'},{c:'USMIA',n:'Miami'},{c:'DOCAU',n:'Caucedo',al:['caucedo','dp world caucedo','multimodal caucedo']},{c:'SGSIN',n:'Singapore'}]},
- CH:{asiaOut:[{c:'CNYTN',n:'Yantian'},{c:'CNNGB',n:'Ningbo'},{c:'CNSHA',n:'Shanghai'},{c:'CNTAO',n:'Qingdao'},{c:'KRPUS',n:'Busan'}],
-     usOut:[{c:'USSEA',n:'Seattle'},{c:'CAVAN',n:'Vancouver'},{c:'CAPRR',n:'Prince Rupert'}]}
+     usOut:[{c:'USHOU',n:'Houston'},{c:'USMOB',n:'Mobile'},{c:'USTPA',n:'Tampa'},{c:'USMIA',n:'Miami'},{c:'DOCAU',n:'Caucedo',al:['caucedo','dp world caucedo','multimodal caucedo']},{c:'SGSIN',n:'Singapore'}]}
 };
 // Loading-region of each canonical port (AIS area substrings). Used to tell a
 // genuine leading omission (vessel not yet in the region) from a port the vessel
@@ -644,9 +642,7 @@ usOut:{rx:/^GE(\d+)W$/,n0:637,e0:Date.UTC(2026,8,7),off:{USNYC:0,USBAL:3,USORF:6
 AM:{asiaOut:{rx:/^GU(\d+)W$/,n0:634,e0:Date.UTC(2026,7,20),off:{THLCH:0,CNYTN:6,VNHPH:9,VNVUT:11,SGSIN:14,USNYC:45}},
 usOut:{rx:/^GU(\d+)E$/,n0:637,e0:Date.UTC(2026,8,6),off:{USNYC:0,USBAL:4,USORF:6,INTRV:35,SGSIN:41,THLCH:44}}},
 LS:{asiaOut:{rx:/^GN(\d+)E$/,n0:636,e0:Date.UTC(2026,8,4),off:{VNVUT:0,CNYTN:5,CNNGB:8,CNSHA:11,KRPUS:13,USHOU:39}},
-usOut:{rx:/^GN(\d+)W$/,n0:637,e0:Date.UTC(2026,8,8),off:{USHOU:0,USMOB:5,USTPA:8,USMIA:11,DOCAU:13,SGSIN:49,VNVUT:52},alt:{maxN:632,off:{USHOU:0,USMOB:5,USTPA:8,USMIA:11,DOCAU:14,SGSIN:49,VNVUT:52}}}},
-CH:{asiaOut:{rx:/^UK(\d+)[A-Z]$/,n0:635,e0:Date.UTC(2026,7,29),off:{CNYTN:0,CNNGB:3,CNSHA:5,CNTAO:7,KRPUS:10,USSEA:22}},
-usOut:{rx:/^UK(\d+)[A-Z]$/,n0:637,e0:Date.UTC(2026,8,7),off:{USSEA:0,CAVAN:3,CAPRR:10,KRPUS:28,CNYTN:33}}}
+usOut:{rx:/^GN(\d+)W$/,n0:637,e0:Date.UTC(2026,8,8),off:{USHOU:0,USMOB:5,USTPA:8,USMIA:11,DOCAU:13,SGSIN:49,VNVUT:52},alt:{maxN:632,off:{USHOU:0,USMOB:5,USTPA:8,USMIA:11,DOCAU:14,SGSIN:49,VNVUT:52}}}}
 };
 const PFMN={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const PFMM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
