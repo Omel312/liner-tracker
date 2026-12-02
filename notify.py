@@ -24,7 +24,7 @@ import json, os, re, smtplib, subprocess, sys
 from email.mime.text import MIMEText
 
 # Recipients come from one flat secret per service: NOTIFY_EM, NOTIFY_AM,
-# NOTIFY_LS, NOTIFY_CH. Each holds one address, or several separated by commas.
+# NOTIFY_LS. Each holds one address, or several separated by commas.
 #
 # One value per secret is deliberate. GitHub redacts a log line only when it
 # finds an exact match for a secret's value, so a JSON blob whose parts get
@@ -45,7 +45,6 @@ SVCS = {
     "EM": ("EMPIRE",    "Empire Service",    _addr("EM")),
     "AM": ("AMERICA",   "America Service",   _addr("AM")),
     "LS": ("LONE STAR", "Lone Star Service", _addr("LS")),
-    "CH": ("CHINOOK",   "Chinook Service",   _addr("CH")),
 }
 DOY = {"Jan": 0, "Feb": 31, "Mar": 59, "Apr": 90, "May": 120, "Jun": 151,
        "Jul": 181, "Aug": 212, "Sep": 243, "Oct": 273, "Nov": 304, "Dec": 334}
@@ -64,9 +63,6 @@ ROTATION = {
                        ("CNSHA", "Shanghai", None), ("KRPUS", "Busan", None)],
            "usOut": [("USHOU", "Houston", None), ("USTPA", "Tampa", None), ("USMIA", "Miami", None),
                      ("BSFPO", "Free Port", ["freeport", "free port", "grand bahama"]), ("SGSIN", "Singapore", None)]},
-    "CH": {"asiaOut": [("CNYTN", "Yantian", None), ("CNNGB", "Ningbo", None), ("CNSHA", "Shanghai", None),
-                       ("CNTAO", "Qingdao", None), ("KRPUS", "Busan", None)],
-           "usOut": [("USSEA", "Seattle", None), ("CAVAN", "Vancouver", None), ("CAPRR", "Prince Rupert", None)]},
 }
 
 
