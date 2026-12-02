@@ -8,7 +8,7 @@ A self-updating dashboard for MSC's Asia ⇄ North America gateway services, plu
 
 ### 1. Schedule Tracker (top)
 
-Live line-up for four MSC services — **Empire, America, Lone Star, Chinook** — in both directions (Asia → US / Canada and back). For each vessel:
+Live line-up for three MSC services — **Empire, America, Lone Star** — in both directions (Asia → US and back). For each vessel:
 
 - full port-by-port rotation with ETA / ETD and the CY cut-off at every load port;
 - current position + last AIS signal (VesselFinder) on a map;
@@ -27,7 +27,6 @@ A weekly (ISO-week) grid of direct competitor sailings by alliance — **Gemini,
 | **Empire** | Shanghai, Ningbo, Busan | New York, Baltimore, Norfolk, Port Everglades |
 | **America** | Laem Chabang, Yantian, Haiphong, Vung Tau, Singapore | New York, Baltimore, Norfolk |
 | **Lone Star** | Vung Tau, Yantian, Ningbo, Shanghai, Busan | Houston, Mobile, Tampa, Miami |
-| **Chinook** | Yantian, Ningbo, Shanghai, Qingdao, Busan | Seattle, Vancouver, Prince Rupert |
 
 ## Repository layout
 
