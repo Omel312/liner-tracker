@@ -1,10 +1,11 @@
 {
-  "updated": "2 Dec 2026, 12:52 UTC — JMA active-cyclone feed + port/terminal advisories",
-  "asOf": "2026-12-02",
+  "updated": "3 Dec 2026, 20:07 UTC — JMA active-cyclone feed + port/terminal advisories",
+  "asOf": "2026-12-03",
   "sources": [
-    "JMA bosai typhoon feed (targetTc.json), read 2026-12-02: no active tropical cyclones.",
-    "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT.",
-    "WebSearch for port closures/suspensions (Shanghai, Ningbo, Qingdao, Busan, Yantian, Xiamen), 2 Dec 2026: no current-dated closures found."
+    "JMA bosai typhoon feed (targetTc.json), read 2026-12-03: no active tropical cyclones.",
+    "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update as of 3 Dec).",
+    "MSC customer advisories, checked 3 Dec 2026: no port-closure notices.",
+    "WebSearch for port closures/suspensions (Shanghai, Ningbo, Qingdao, Busan, Yantian, Xiamen), 3 Dec 2026: no current-dated closures found."
   ],
   "systems": [],
   "ports": {
@@ -20,9 +21,9 @@
     }
   },
   "remarks": [
-    "No active tropical cyclones (JMA feed empty). Typhoon Champi from the last run is gone, and Xiamen was dropped from watch.",
-    "Winter wind and fog are now the main weather risk. Short closures already ended: Qingdao 6h wind (18 Nov), Shanghai Waigaoqiao 6.9h fog (9 Nov). SEKO reports waits of about 3-4 days at Shanghai Waigaoqiao/Yangshan and 2-3 days at Qingdao QQCTU.",
-    "Busan BNCT yard is about 97% full with maintenance running to mid-December. That is congestion, not a closure.",
-    "Ningbo is easing: SEKO reports waits down to about 2 days."
+    "No active tropical cyclones (JMA feed empty). No port closures reported.",
+    "Yantian stays listed as recovering until its backlog window ends (event ended 2 Dec). SEKO still reports waits of 2-5 days there.",
+    "Winter wind and fog remain the main weather risk. SEKO reports waits of about 3-4 days at Shanghai Waigaoqiao/Yangshan, 2-3 days at Qingdao QQCTU and about 2 days at Ningbo.",
+    "Busan BNCT yard is about 97% full with maintenance running to mid-December. That is congestion, not a closure."
   ]
 }
