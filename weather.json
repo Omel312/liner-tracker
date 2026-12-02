@@ -1,42 +1,28 @@
 {
-  "updated": "18 Oct 2026, 22:09 UTC — JMA active-cyclone feed + port/terminal advisories",
-  "asOf": "2026-10-18",
+  "updated": "2 Dec 2026, 12:52 UTC — JMA active-cyclone feed + port/terminal advisories",
+  "asOf": "2026-12-02",
   "sources": [
-    "JMA bosai typhoon feed (targetTc.json + specifications.json), read 2026-10-18. One active system: TC2636 Champi (TY) at 13.9N 140.0E, tracking west-northwest; forecast 23.1N 121.3E at +117h. Closest forecast point to a tracked port is Xiamen at about 360 km (+117h), inside the 600 km radius. Shenzhen (Yantian) ~755 km and Shanghai/Ningbo ~815 km are outside it.",
-    "WebSearch for China/Korea port suspensions and reopenings (Oct 2026): no current-dated closure notice found; hits were older events (Dolphin, Chanthu, Bavi, etc.).",
-    "SEKO, K+N and MSC advisories not re-checked this run."
+    "JMA bosai typhoon feed (targetTc.json), read 2026-12-02: no active tropical cyclones.",
+    "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT.",
+    "WebSearch for port closures/suspensions (Shanghai, Ningbo, Qingdao, Busan, Yantian, Xiamen), 2 Dec 2026: no current-dated closures found."
   ],
-  "systems": [
-    {
-      "name": "Champi",
-      "cat": "TY",
-      "pos": [
-        13.9,
-        140
-      ],
-      "threats": [
-        {
-          "port": "Xiamen",
-          "km": 360,
-          "inH": 117
-        }
-      ]
-    }
-  ],
+  "systems": [],
   "ports": {
-    "Xiamen": {
-      "status": "watch",
-      "event": "Typhoon Champi",
-      "since": "18 Oct",
-      "eventEnded": null,
-      "reportedWaitLo": null,
-      "reportedWaitHi": null,
-      "note": "Champi forecast to approach the Fujian/Taiwan Strait coast about 5 days out (closest point about 360 km at +117h). Terminals still operating normally; forecast could still shift.",
-      "source": "JMA targetTc/specifications"
+    "Shenzhen (Yantian)": {
+      "status": "recovering",
+      "event": "Yantian Berth #12 crane collision (wind berthing suspension 19 Nov)",
+      "since": "9 Nov",
+      "eventEnded": "2026-12-02",
+      "reportedWaitLo": 2,
+      "reportedWaitHi": 5,
+      "note": "Berth #12 closed after a 9 Nov crane collision; strong winds also suspended mega-vessel berthing on 19 Nov. SEKO reports waits of 4-5 days for mega-vessels and 2-3 days for ships under 330m, with backlog recovery running into early December.",
+      "source": "SEKO Asia-Pacific Logistics Monitoring Center, 1 Dec 2026"
     }
   },
   "remarks": [
-    "Typhoon Champi is east of the Philippines heading west-northwest. The latest JMA forecast track now ends near 23N 121E, so Xiamen enters the 600 km radius (about 360 km) in roughly 5 days. Xiamen is on watch only; no port is closed or recovering.",
-    "No active port closures or backlogs found in current-dated sources."
+    "No active tropical cyclones (JMA feed empty). Typhoon Champi from the last run is gone, and Xiamen was dropped from watch.",
+    "Winter wind and fog are now the main weather risk. Short closures already ended: Qingdao 6h wind (18 Nov), Shanghai Waigaoqiao 6.9h fog (9 Nov). SEKO reports waits of about 3-4 days at Shanghai Waigaoqiao/Yangshan and 2-3 days at Qingdao QQCTU.",
+    "Busan BNCT yard is about 97% full with maintenance running to mid-December. That is congestion, not a closure.",
+    "Ningbo is easing: SEKO reports waits down to about 2 days."
   ]
 }
