@@ -2,10 +2,10 @@
  "updated": "3 Dec 2026, 20:09 UTC — JMA active-cyclone feed + port/terminal advisories",
  "asOf": "2026-12-03",
  "sources": [
-  "JMA bosai typhoon feed (targetTc.json), read 2026-12-04: no active tropical cyclones.",
-  "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update as of 4 Dec).",
-  "MSC customer advisories, checked 4 Dec 2026: no port-closure notices.",
-  "WebSearch for port closures/suspensions (Shanghai, Ningbo, Qingdao, Busan, Yantian, Xiamen), 4 Dec 2026: no current-dated closures found. No Kuehne+Nagel weekly port update for late Nov/Dec 2026 found."
+  "JMA bosai typhoon feed (targetTc.json), read 2026-12-03: no active tropical cyclones.",
+  "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update as of 3 Dec).",
+  "MSC customer advisories, checked 3 Dec 2026: no port-closure notices.",
+  "WebSearch for port closures/suspensions (Shanghai, Ningbo, Qingdao, Busan, Yantian, Xiamen), 3 Dec 2026: no current-dated closures found. No Kuehne+Nagel weekly port update for late Nov/Dec 2026 found."
  ],
  "systems": [],
  "ports": {
