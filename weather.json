@@ -1,29 +1,18 @@
 {
- "updated": "3 Dec 2026, 20:09 UTC — JMA active-cyclone feed + port/terminal advisories",
- "asOf": "2026-12-03",
- "sources": [
-  "JMA bosai typhoon feed (targetTc.json), read 2026-12-03: no active tropical cyclones.",
-  "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update as of 3 Dec).",
-  "MSC customer advisories, checked 3 Dec 2026: no port-closure notices.",
-  "WebSearch for port closures/suspensions (Shanghai, Ningbo, Qingdao, Busan, Yantian, Xiamen), 3 Dec 2026: no current-dated closures found. No Kuehne+Nagel weekly port update for late Nov/Dec 2026 found."
- ],
- "systems": [],
- "ports": {
-  "Shenzhen (Yantian)": {
-   "status": "recovering",
-   "event": "Yantian Berth #12 crane collision (wind berthing suspension 19 Nov)",
-   "since": "9 Nov",
-   "eventEnded": "2026-12-02",
-   "reportedWaitLo": 2,
-   "reportedWaitHi": 5,
-   "note": "Berth #12 closed after a 9 Nov crane collision; strong winds also suspended mega-vessel berthing on 19 Nov. SEKO reports waits of 4-5 days for mega-vessels and 2-3 days for ships under 330m, with backlog recovery running into early December.",
-   "source": "SEKO Asia-Pacific Logistics Monitoring Center, 1 Dec 2026"
-  }
- },
- "remarks": [
-  "No active tropical cyclones (JMA feed empty). No port closures reported.",
-  "Yantian's backlog entry is left with its 2 Dec end date and expires on schedule. SEKO's last figure (1 Dec) was 2-5 day waits there.",
-  "Winter wind and fog remain the main weather risk. SEKO reports waits of about 3-4 days at Shanghai Waigaoqiao/Yangshan, 2-3 days at Qingdao QQCTU and about 2 days at Ningbo.",
-  "Busan BNCT yard is about 97% full with maintenance running to mid-December. That is congestion, not a closure."
- ]
+  "updated": "6 Dec 2026, 23:57 UTC — JMA active-cyclone feed + port/terminal advisories",
+  "asOf": "2026-12-06",
+  "sources": [
+    "JMA bosai typhoon feed (targetTc.json), read 2026-12-06: no active tropical cyclones.",
+    "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update).",
+    "MSC customer advisories: no port-closure notices since 19 Nov 2026.",
+    "Web search for China/Korea port suspensions, early Dec 2026: no new closures found."
+  ],
+  "systems": [],
+  "ports": {},
+  "remarks": [
+    "No active tropical cyclones (JMA feed empty). No port closures reported. Conditions normal.",
+    "Yantian's crane-collision backlog entry expired on schedule (ended 2 Dec).",
+    "Winter wind and fog are the main weather risk in North and East China. SEKO's last update (1 Dec) gave waits of about 3-4 days at Shanghai Waigaoqiao/Yangshan, 2-3 days at Qingdao QQCTU, about 2 days at Ningbo and Singapore, and 1.5-2 days at Busan.",
+    "Busan BNCT yard stays near 97% full, with crane-block maintenance expected to run through mid-December."
+  ]
 }
