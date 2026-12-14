@@ -1,16 +1,16 @@
 {
-  "updated": "11 Dec 2026, 04:55 UTC — JMA active-cyclone feed + port/terminal advisories",
-  "asOf": "2026-12-11",
+  "updated": "14 Dec 2026, 02:22 UTC — JMA active-cyclone feed + port/terminal advisories",
+  "asOf": "2026-12-14",
   "sources": [
-    "JMA bosai typhoon feed (targetTc.json), read 2026-12-11: no active tropical cyclones.",
+    "JMA bosai typhoon feed (targetTc.json), read 2026-12-14: no active tropical cyclones.",
     "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update).",
     "MSC customer advisories: no port-closure notices (latest 10 Dec 2026, America service rotation and price announcement).",
-    "Web search for China/Korea port suspensions, Dec 2026: no new closures found."
+    "Web search for China/Korea port suspensions, Dec 2026: no new closures found. No Kuehne+Nagel weekly update for December 2026 found."
   ],
   "systems": [],
   "ports": {},
   "remarks": [
     "No active tropical cyclones (JMA feed empty). No port closures reported. Conditions normal.",
-    "Winter wind and coastal fog remain the main weather risk in North and East China. SEKO's last update (1 Dec) still lists yard crowding and delays at Yantian, Shanghai, Busan and Singapore, easing at Ningbo."
+    "Winter wind and coastal fog remain the main weather risk in North and East China. SEKO's last update (1 Dec) is now two weeks old."
   ]
 }
