@@ -321,7 +321,7 @@ table.rotmx th.mxu{text-align:center;}
   <div id="xloaders"></div>
 
   <div class="note">
-    <b>How to read this.</b> Each service shows two boards: <b>Asia → US</b> and <b>US → Asia</b>, built from the <b>last regional port</b> 7 weeks ahead, so vessels already working the region appear first (furthest advanced at the top). Each card shows vessel, voyage, IMO and capacity (<b>TEU</b>). Click a sailing for its <b>full port-by-port route</b> with ETA / ETD and the <b>CY cut-off at each load port</b> (N/A where MSC publishes none). Positions and last AIS come from VesselFinder (ocean-basin precision). Roster is rebuilt from MSC's live schedule. <b>PF</b> = proforma call date per the fixed-day weekly line schedule: the purple chip under each ETA is the proforma date, the badge is actual vs proforma in days.
+    <b>How to read this.</b> Each service shows two boards: <b>Asia → US</b> and <b>US → Asia</b>, built from the <b>last regional port</b> 7 weeks ahead, so vessels already working the region appear first (furthest advanced at the top). Each card shows vessel, voyage and capacity (<b>TEU</b>). Click a sailing for its <b>full port-by-port route</b> with ETA / ETD and the <b>CY cut-off at each load port</b> (N/A where MSC publishes none). Positions and last AIS come from VesselFinder (ocean-basin precision). Roster is rebuilt from MSC's live schedule. <b>PF</b> = proforma call date per the fixed-day weekly line schedule: the purple chip under each ETA is the proforma date, the badge is actual vs proforma in days.
   </div>
 </div>
 
@@ -608,9 +608,8 @@ el.innerHTML=wxPanel()+"<div class=\"cong\"><div class=\"cong-h\"><span class=\"
 }
 function initMap(){
   map=L.map('map',{worldCopyJump:true,minZoom:1}).setView([22,-40],2);
-  // CARTO now needs an API key, so use Esri's free light-gray tiles instead
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    {attribution:'Tiles &copy; Esri',maxZoom:16}).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    {attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
   markerLayer=L.layerGroup().addTo(map);
 }
 function allSailings(){
@@ -697,6 +696,14 @@ function cyLabel(cy){
   const bad=(!cy||cy==="-"||cy===""||cy==="N/A");
   return `<span class="cy${bad?' na':''}">CY ${bad?'N/A':cy}</span>`;
 }
+// Capacity fallback: same source the Market Profile uses (market.json),
+// matched on IMO first, then on vessel name.
+function mktTeu(s){
+  if(!MKT||!s)return 0;
+  var vm=MKT.vesselMeta||{}, vt=MKT.vesselTeu||{};
+  for(var n in vm){if(vm[n]&&vm[n].imo&&String(vm[n].imo)===String(s.imo)&&(vm[n].teu||vt[n]))return Number(vm[n].teu||vt[n]);}
+  return Number(vt[s.vessel]||0);
+}
 function sailHtml(s){
   const pfm=pfCalc(s)||{};
   const route=(s.route||[]).map((p,i)=>{
@@ -706,7 +713,7 @@ function sailHtml(s){
     const times=[eta,etd].filter(Boolean).join(" · ");
     return `<li class="${cls}"><span class="pn">${p.port}</span> <span class="cd">${p.code}</span><br><span class="tm">${times}</span> ${cyLabel(p.cy)}${pfHtml(pfm[i])}</li>`;
   }).join("");
-  const teu=(s.teu&&s.teu!=="N/A"&&s.teu!=="")?(s.teu+" TEU"):"TEU N/A";
+  const teu=(s.teu&&s.teu!=="N/A"&&s.teu!=="")?(s.teu+" TEU"):(mktTeu(s)?(mktTeu(s).toLocaleString("en-US")+" TEU"):"TEU N/A");
   const ck=CHANGES[s.svc+'|'+s.dir+'|'+s.voyage];
   const cbadge=ck==='new'?'<span class="cbadge new">NEW</span>':ck==='swap'?'<span class="cbadge swap">VESSEL SWAP</span>':ck==='resched'?'<span class="cbadge upd">RESCHEDULED</span>':'';
   const ok=OMITS[s.svc+'|'+s.dir+'|'+s.voyage];
@@ -718,7 +725,7 @@ function sailHtml(s){
   return `<div class="sail${ck?' chgd':''}${(ok&&ok.length)?' omit-row':''}" data-imo="${s.imo}${s.voyage}">
     <div class="sail-h">
       <div class="sail-dep">${hd.split(' ').slice(0,2).join(' ')}<small>ETA ${hd.split(' ').slice(2).join(' ')||''}</small>${pfh}</div>
-      <div class="sail-v"><span class="nm">${s.vessel}</span>${cbadge}${obadge}${pbadge} <span class="vy">${s.voyage} · IMO ${s.imo} · ${teu}</span><br>${aisHtml(s)}</div>
+      <div class="sail-v"><span class="nm">${s.vessel}</span>${cbadge}${obadge}${pbadge} <span class="vy">${s.voyage} · ${teu}</span><br>${aisHtml(s)}</div>
       <span class="chev">▾</span>
     </div>
     <div class="detail"><div class="cuts ch">Route &middot; CY cut-off &middot; Proforma days</div><ul class="route">${route}</ul></div>
@@ -832,7 +839,7 @@ function renderXL(){
     var teu=x.teu?(x.teu.toLocaleString()+" TEU"):"TEU n/a";
     return "<div class=\"xlcard"+un+"\"><div class=\"xlhead\"><b>"+x.svc+"</b> \u00b7 "+(x.carriers||[]).join(" + ")+" \u00b7 <span class=\"xlal\">"+(x.alliance||"")+"</span>"+(x.verified?"":" <span class=\"xlflag\">UNVERIFIED</span>")+"</div>"
       +"<div class=\"xlrot\">"+rot+"</div>"
-      +"<div class=\"xlves\">"+x.vessel+(x.imo?(" (IMO "+x.imo+")"):"")+" \u00b7 "+teu+"</div>"
+      +"<div class=\"xlves\">"+x.vessel+" \u00b7 "+teu+"</div>"
       +"<div class=\"xlsch\">"+sch+"</div>"+tr+vp+note+"</div>";
   }).join("");
   el.innerHTML="<div class=\"card\" style=\"margin-top:14px\"><h3 style=\"margin:0 0 4px\">Extra Loaders</h3>"
