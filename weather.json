@@ -1,14 +1,15 @@
 {
- "updated": "16 Dec 2026, 15:48 UTC — JMA + NHC cyclone feeds, METAR + Open-Meteo fog/wind, port/terminal advisories",
+ "updated": "16 Dec 2026, 20:15 UTC — JMA + NHC cyclone feeds, METAR + Open-Meteo fog/wind, port/terminal advisories",
  "asOf": "2026-12-16",
  "sources": [
-  "JMA bosai typhoon feed (targetTc.json), read 2026-12-16: empty — no active western Pacific tropical cyclones.",
-  "NHC CurrentStorms.json, read 2026-12-16: activeStorms empty — no Atlantic or east Pacific storms (normal for December).",
-  "aviationweather.gov METAR, 20 airports, last 3h to ~1543Z 16 Dec: no fog or wind threshold hits. Lowest newest visibility WSSS 3.7 SM; highest gust KJFK 27 kt. Mist (BR) with rain at ZSNB and KORF, visibility 2–5 km. MKJP reports no visibility (sensor ////).",
-  "Open-Meteo 48h hourly forecast, 18 ports: fog below 1000 m forecast at Singapore (min 300 m, ~+7h, again ~+29h) and Laem Chabang (min 500 m, ~+5h). No gusts ≥20 m/s anywhere (max 16.3 m/s Busan).",
-  "WebSearch (Shanghai/Ningbo, Qingdao, Busan, Yantian, Xiamen, Singapore, Laem Chabang) for Dec 2026 closures: none reported.",
-  "MSC customer advisories (read 16 Dec): no port-closure notices; latest items are price and rotation updates.",
-  "SEKO Asia-Pacific Logistics Monitoring Center: still last updated 1 Dec 2026 — stale, not relied on."
+  "JMA bosai typhoon feed (targetTc.json), read 2026-12-16 ~20:10Z: empty — no active western Pacific tropical cyclones.",
+  "NHC CurrentStorms.json, read 2026-12-16 ~20:10Z: activeStorms empty — no Atlantic or east Pacific storms.",
+  "aviationweather.gov METAR, 12 airports, 2000Z 16 Dec: KJFK gusting 43 kt (22 m/s), KORF gusting 22 kt. Mist (BR) at VTBU (Laem Chabang area, 2.5 SM) and ZSNB (with light rain, 3.1 SM). No fog below 1 km observed.",
+  "Open-Meteo 48h hourly forecast from 20Z 16 Dec, 18 ports: fog forecast at Singapore (min 220 m, ~+25h) and Laem Chabang (min 300 m, ~+25h). No forecast gusts ≥20 m/s (max 19.1 m/s New York).",
+  "WebSearch (China ports, Shanghai/Ningbo, Qingdao, Busan, Yantian, Xiamen) for Dec 2026 closures, fog suspensions or strikes: none reported at tracked ports.",
+  "MSC customer advisories (read 16 Dec): no port-closure notices; latest items are price announcements and Asia–US schedule/rotation updates.",
+  "SEKO Asia-Pacific Logistics Monitoring Center: last updated 1 Dec 2026 — stale, no current closures listed.",
+  "Kuehne+Nagel weekly port update: no December 2026 edition found."
  ],
  "systems": [],
  "ports": {},
@@ -17,24 +18,34 @@
    "port": "Singapore",
    "type": "fog",
    "level": "severe",
-   "when": "+7h",
-   "value": "300 m",
-   "src": "Open-Meteo +7h",
+   "when": "+25h",
+   "value": "220 m",
+   "src": "Open-Meteo +25h",
    "confirmed": false
   },
   {
    "port": "Laem Chabang",
    "type": "fog",
-   "level": "flag",
-   "when": "+5h",
-   "value": "500 m",
-   "src": "Open-Meteo +5h",
+   "level": "severe",
+   "when": "+25h",
+   "value": "300 m",
+   "src": "Open-Meteo +25h",
    "confirmed": false
+  },
+  {
+   "port": "New York",
+   "type": "wind",
+   "level": "flag",
+   "when": "now",
+   "value": "gust 43 kt (22 m/s)",
+   "src": "METAR KJFK 2000Z",
+   "confirmed": true
   }
  ],
  "remarks": [
-  "No active tropical cyclones in either feed. No port closures reported. Operations normal at all 18 ports.",
-  "Open-Meteo forecasts overnight fog at Singapore and Laem Chabang, but airport METARs show good visibility and no source reports any suspension. Treat as unconfirmed; tropical model fog is often a false alarm.",
-  "Winter wind and coastal fog remain the main risk in North and East China; nothing hit thresholds this run. SEKO has not updated since 1 Dec."
+  "No active tropical cyclones in the western Pacific, Atlantic or east Pacific.",
+  "No port closures, strikes or suspensions reported at any tracked port.",
+  "Strong gusts observed at New York (JFK 43 kt at 2000Z); forecast to ease below 20 m/s. Watch for crane wind stoppages.",
+  "Overnight fog forecast again at Singapore and Laem Chabang around 21Z 17 Dec — forecast only, not observed."
  ]
 }
