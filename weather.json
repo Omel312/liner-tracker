@@ -1,16 +1,40 @@
 {
-  "updated": "15 Dec 2026, 20:07 UTC — JMA active-cyclone feed + port/terminal advisories",
-  "asOf": "2026-12-15",
-  "sources": [
-    "JMA bosai typhoon feed (targetTc.json), read 2026-12-15: no active tropical cyclones.",
-    "SEKO Asia-Pacific Logistics Monitoring Center, Week 49 update, last updated 1 Dec 2026 15:00 HKT (no newer update).",
-    "MSC customer advisories: no port-closure notices (latest 10 Dec 2026).",
-    "Web search for China/Korea port suspensions, Dec 2026: no new closures found. No Kuehne+Nagel weekly update for December 2026 found."
-  ],
-  "systems": [],
-  "ports": {},
-  "remarks": [
-    "No active tropical cyclones (JMA feed empty). No port closures reported. Conditions normal.",
-    "Winter wind and coastal fog remain the main weather risk in North and East China. SEKO's last update (1 Dec) is now over two weeks old."
-  ]
+ "updated": "16 Dec 2026, 15:48 UTC — JMA + NHC cyclone feeds, METAR + Open-Meteo fog/wind, port/terminal advisories",
+ "asOf": "2026-12-16",
+ "sources": [
+  "JMA bosai typhoon feed (targetTc.json), read 2026-12-16: empty — no active western Pacific tropical cyclones.",
+  "NHC CurrentStorms.json, read 2026-12-16: activeStorms empty — no Atlantic or east Pacific storms (normal for December).",
+  "aviationweather.gov METAR, 20 airports, last 3h to ~1543Z 16 Dec: no fog or wind threshold hits. Lowest newest visibility WSSS 3.7 SM; highest gust KJFK 27 kt. Mist (BR) with rain at ZSNB and KORF, visibility 2–5 km. MKJP reports no visibility (sensor ////).",
+  "Open-Meteo 48h hourly forecast, 18 ports: fog below 1000 m forecast at Singapore (min 300 m, ~+7h, again ~+29h) and Laem Chabang (min 500 m, ~+5h). No gusts ≥20 m/s anywhere (max 16.3 m/s Busan).",
+  "WebSearch (Shanghai/Ningbo, Qingdao, Busan, Yantian, Xiamen, Singapore, Laem Chabang) for Dec 2026 closures: none reported.",
+  "MSC customer advisories (read 16 Dec): no port-closure notices; latest items are price and rotation updates.",
+  "SEKO Asia-Pacific Logistics Monitoring Center: still last updated 1 Dec 2026 — stale, not relied on."
+ ],
+ "systems": [],
+ "ports": {},
+ "conditions": [
+  {
+   "port": "Singapore",
+   "type": "fog",
+   "level": "severe",
+   "when": "+7h",
+   "value": "300 m",
+   "src": "Open-Meteo +7h",
+   "confirmed": false
+  },
+  {
+   "port": "Laem Chabang",
+   "type": "fog",
+   "level": "flag",
+   "when": "+5h",
+   "value": "500 m",
+   "src": "Open-Meteo +5h",
+   "confirmed": false
+  }
+ ],
+ "remarks": [
+  "No active tropical cyclones in either feed. No port closures reported. Operations normal at all 18 ports.",
+  "Open-Meteo forecasts overnight fog at Singapore and Laem Chabang, but airport METARs show good visibility and no source reports any suspension. Treat as unconfirmed; tropical model fog is often a false alarm.",
+  "Winter wind and coastal fog remain the main risk in North and East China; nothing hit thresholds this run. SEKO has not updated since 1 Dec."
+ ]
 }
