@@ -258,6 +258,28 @@ table.rotmx th.mxu{text-align:center;}
 @media (max-width:640px){.rotb{padding:10px 10px 14px;}table.rottab{font-size:11px;}}
 </style>
 <style>.xlcard{border:1px solid #ddd;border-left:4px solid #b23;border-radius:6px;padding:10px 12px;margin-bottom:10px;background:#fff}.xlunver{opacity:.6;border-left-color:#999;background:#fafafa}.xlhead{font-size:14px;margin-bottom:4px}.xlal{opacity:.7}.xlflag{background:#999;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px}.xlrot{font-size:12px;opacity:.85;margin-bottom:4px}.xlves{font-size:12px;font-weight:600;margin-bottom:6px}.xlsch{margin-bottom:6px}.xlpill{display:inline-block;background:#f0f0f0;border-radius:3px;padding:2px 6px;margin:0 4px 4px 0;font-size:11px}.xltr{font-size:11px;opacity:.8}.xlvs{font-size:11px;margin-top:4px;color:#b23;font-weight:600}.xlnote{font-size:11px;opacity:.7;margin-top:4px;font-style:italic}</style>
+<style>
+#pwait{margin-top:18px}
+.pw-wrap{overflow-x:auto}
+table.pwg{border-collapse:collapse;width:100%;font-size:11.5px;min-width:760px}
+table.pwg th,table.pwg td{border-bottom:1px solid #eef1f5;padding:6px 8px;text-align:left;vertical-align:top}
+table.pwg th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;white-space:nowrap}
+table.pwg th a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+table.pwg th .dt{display:block;text-transform:none;letter-spacing:0;font-weight:600;font-size:10px}
+table.pwg th.old,table.pwg td.old{opacity:.55}
+table.pwg td.pn{font-weight:800;color:var(--navy);white-space:nowrap}
+table.pwg td.pn small{display:block;font-weight:600;color:var(--muted);font-size:10px}
+table.pwg td .f{font-weight:700;white-space:nowrap}
+table.pwg td .f.hot{color:var(--red)}table.pwg td .f.mid{color:#b35309}table.pwg td .f.ok{color:var(--green)}
+table.pwg td .dtl{display:block;color:var(--muted);font-size:10.5px;line-height:1.35;margin-top:2px;max-width:220px}
+table.pwg td.rg{font-weight:800;white-space:nowrap}
+.pw-flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pw-flt button{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.pw-flt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pw-note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.pw-type{display:inline-block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 5px;border-radius:3px;background:#eef3f8;color:#5d8fb8;margin-top:2px}
+.pw-type.carrier{background:#e7f4ec;color:#1d8a4e}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -268,6 +290,7 @@ table.rotmx th.mxu{text-align:center;}
   </div>
 
   <div id="congestion"></div>
+  <div id="pwait" class="cong" style="display:none"></div>
   <div id="pcong" class="cong">
 <div class="cong-h"><span class="ico">⚓</span><span class="ti">Port congestion — trend analysis</span><span class="hint" id="pcSrc"></span></div>
 <div class="cong-body">
@@ -604,7 +627,7 @@ var tr="";
 if(c.prevQ!=null){var d=c.q-c.prevQ;if(Math.abs(d)>=0.05)tr=" <span style=\"font-weight:700;color:"+(d>0?"var(--red)":"var(--green)")+"\">"+(d>0?"\u25b2 +":"\u25bc ")+(Math.round(d*100)/100).toFixed(2)+"</span>";else tr=" <span style=\"color:var(--muted)\">\u2192 flat</span>";}
 return "<div class=\"crow\"><span class=\"lvl "+c.level+"\">"+(c.level==="heavy"?"congested":"building")+"</span><b>"+c.name+"</b><span class=\"ev\">\u2014 queue/berth <b style=\"color:var(--navy)\">"+c.q.toFixed(2)+"</b>"+tr+" \u00b7 "+IN(c.aShips)+" ships / "+K(c.aTeu)+" TEU at anchorage \u00b7 "+((c.stopped&&!wxOpen(c.name))?("<i class=\"wstop\">\u26d4 berths idle \u2014 port likely stopped</i>"):("<i class=\"wsim\">est. waiting "+(c.wLo==null?"n/a":(c.wLo===c.wHi?("~"+c.wLo+" day"+(c.wLo===1?"":"s")):(c.wLo+"-"+c.wHi+" days")))+"</i>"))+wxNote(c.name)+"</span></div>";
 }).join("");
-el.innerHTML=wxPanel()+"<div class=\"cong\"><div class=\"cong-h\"><span class=\"ico\">\u2693</span><span class=\"ti\">Port watch \u2014 congestion</span><span class=\"hint\">"+hint+"</span></div><div class=\"cong-body\">"+rows+"</div></div>";wxBind();[].forEach.call(el.querySelectorAll(".crow"),function(rw){var nb=rw.querySelector("b");var ws=rw.querySelector(".wsim");if(nb&&ws){var rep=wxRep(nb.textContent);if(rep)ws.textContent="reported waiting "+rep;}});
+el.innerHTML=wxPanel()+"<div class=\"cong\"><div class=\"cong-h\"><span class=\"ico\">\u2693</span><span class=\"ti\">Port watch \u2014 congestion</span><span class=\"hint\">"+hint+"</span></div><div class=\"cong-body\">"+rows+"</div></div>";wxBind();[].forEach.call(el.querySelectorAll(".crow"),function(rw){var nb=rw.querySelector("b");var ws=rw.querySelector(".wsim");if(nb&&ws){var rep=wxRep(nb.textContent)||(window.pwRep?window.pwRep(nb.textContent):null);if(rep)ws.textContent="reported waiting "+rep;}});
 }
 function initMap(){
   map=L.map('map',{worldCopyJump:true,minZoom:1}).setView([22,-40],2);
@@ -1124,5 +1147,40 @@ if(window.__CONGPRE){boot(window.__CONGPRE);}else{fetch("congestion.json?t="+Dat
 })();
 </script>
 <div id="rotOv"></div>
+<script>
+(function(){
+var PW=null,FLT="All";
+function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function age(d){var t=Date.parse(d+"T00:00:00Z");return isNaN(t)?null:Math.floor((Date.now()-t)/864e5);}
+function md(d){var P=d.split("-"),M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return (+P[2])+" "+M[+P[1]-1];}
+function cls(hi){return hi>=4?"hot":(hi>=2?"mid":"ok");}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,"");}
+function srcMap(){var m={};(PW.sources||[]).forEach(function(s){m[s.id]=s;});return m;}
+function fresh(s){var a=age(s.date);return a!=null&&a<=10;}
+window.pwRep=function(name){if(!PW)return null;var nm=String(name||"").trim().toLowerCase();var p=(PW.ports||[]).find(function(x){return x.port.toLowerCase()===nm;});if(!p)return null;var S=srcMap();var r=p.reports.filter(function(x){return S[x.src]&&fresh(S[x.src]);}).slice(0,2);if(!r.length)return null;return r.map(function(x){return x.text+" ("+(S[x.src].name.split(" ")[0])+")";}).join(" \u00b7 ");};
+function render(){
+var el=document.getElementById("pwait");if(!el||!PW)return;
+var S=(PW.sources||[]).slice().sort(function(a,b){return b.date<a.date?-1:1;});var SM=srcMap();
+var regs=["All"];(PW.ports||[]).forEach(function(p){if(regs.indexOf(p.region)<0)regs.push(p.region);});
+var ports=(PW.ports||[]).filter(function(p){return FLT==="All"||p.region===FLT;});
+var h="<div class=\"cong-h\"><span class=\"ico\">\u23f1</span><span class=\"ti\">Port watch \u2014 reported berth waiting, by source</span><span class=\"hint\">"+esc(S.length)+" publishers \u00b7 compiled "+esc(PW.updated)+"</span></div><div class=\"cong-body\">";
+h+="<div class=\"pw-flt\">"+regs.map(function(r){return "<button data-r=\""+esc(r)+"\" class=\""+(r===FLT?"on":"")+"\">"+esc(r)+"</button>";}).join("")+"</div>";
+h+="<div class=\"pw-wrap\"><table class=\"pwg\"><thead><tr><th>Port</th><th>Range now<span class=\"dt\">sources \u2264 10 days old</span></th>";
+S.forEach(function(s){var a=age(s.date);h+="<th class=\""+(fresh(s)?"":"old")+"\"><a href=\""+esc(s.url)+"\" target=\"_blank\" rel=\"noopener\" title=\""+esc(s.method)+"\">"+esc(s.name)+"</a><span class=\"dt\">"+esc(s.period)+" \u00b7 "+(a==null?"":(a===0?"today":(a+"d old")))+"</span><span class=\"pw-type "+esc(s.type)+"\">"+esc(s.type)+"</span></th>";});
+h+="</tr></thead><tbody>";
+ports.forEach(function(p){var by={};p.reports.forEach(function(r){by[r.src]=r;});
+var fr=p.reports.filter(function(r){return SM[r.src]&&fresh(SM[r.src]);});
+var rg="\u2014";if(fr.length){var lo=Math.min.apply(null,fr.map(function(r){return r.lo;})),hi=Math.max.apply(null,fr.map(function(r){return r.hi;}));rg="<span class=\"f "+cls(hi)+"\">"+(lo===hi?fmt(lo):(fmt(lo)+"\u2013"+fmt(hi)))+" d</span>";}
+h+="<tr><td class=\"pn\">"+esc(p.port)+"<small>"+esc(p.region)+(p.bigShip?" \u00b7 big ships wait longer":"")+"</small></td><td class=\"rg\">"+rg+"</td>";
+S.forEach(function(s){var r=by[s.id];if(!r){h+="<td class=\""+(fresh(s)?"":"old")+"\"><span class=\"qm\">\u2014</span></td>";return;}h+="<td class=\""+(fresh(s)?"":"old")+"\"><span class=\"f "+cls(r.hi)+"\">"+esc(r.text)+"</span>"+(r.detail?"<span class=\"dtl\">"+esc(r.detail)+"</span>":"")+"</td>";});
+h+="</tr>";});
+h+="</tbody></table></div><div class=\"pw-note\">"+esc(PW.note)+" Faded columns are older than 10 days and are left out of \u201cRange now\u201d. Hover a source name for how it measures.</div></div>";
+el.innerHTML=h;el.style.display="";
+[].forEach.call(el.querySelectorAll(".pw-flt button"),function(b){b.onclick=function(){FLT=b.getAttribute("data-r");render();};});
+}
+fetch("portwait.json?t="+Date.now()).then(function(r){return r.json();}).then(function(j){PW=j;render();try{if(window.renderCongestion)window.renderCongestion();}catch(e){}}).catch(function(){});
+})();
+
+</script>
 </body>
 </html>
