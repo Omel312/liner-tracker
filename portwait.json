@@ -1,0 +1,505 @@
+{
+ "updated": "17 Dec 2026",
+ "note": "Reported vessel berth waiting times, as published by carriers, forwarders and analytics firms. Each figure is the publisher's own; nothing is averaged or invented. Terminal and ship-size splits are kept because port-wide averages hide them.",
+ "sources": [
+  {
+   "id": "HL",
+   "name": "Hapag-Lloyd",
+   "type": "carrier",
+   "date": "2026-12-16",
+   "period": "Week 51 ops update",
+   "method": "Carrier-observed waits per terminal; Gemini / non-Gemini split",
+   "url": "https://www.hapag-lloyd.com/en/services-information/operational-updates/updates/2026/12/ops-updates-asia-week51.html"
+  },
+  {
+   "id": "KN",
+   "name": "Kuehne+Nagel",
+   "type": "forwarder",
+   "date": "2026-12-15",
+   "period": "9-15 Dec 2026",
+   "method": "7-day average vessel waiting time per port",
+   "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-09-12-2026"
+  },
+  {
+   "id": "LL",
+   "name": "Linerlytica (via Shippio)",
+   "type": "analytics",
+   "date": "2026-12-08",
+   "period": "7 days to 8 Dec 2026",
+   "method": "AIS-based 7-day average waiting time",
+   "url": "https://note.com/shippiotradenews/n/nf3ba7067df78?hl=en"
+  },
+  {
+   "id": "PC",
+   "name": "Portcast",
+   "type": "analytics",
+   "date": "2026-12-08",
+   "period": "29 Nov - 5 Dec 2026",
+   "method": "AIS-based median (P50) waiting time",
+   "url": "https://www.portcast.io/blog/port-congestion-snapshot"
+  },
+  {
+   "id": "SEKO",
+   "name": "SEKO Logistics",
+   "type": "forwarder",
+   "date": "2026-12-01",
+   "period": "Week 49 update",
+   "method": "Forwarder-reported waits per terminal",
+   "url": "https://www.sekologistics.com/hk-en/resources/asia-supply-chain-weather-center-live-port-freight-updates/"
+  }
+ ],
+ "ports": [
+  {
+   "port": "Shanghai",
+   "region": "North China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 2,
+     "hi": 5,
+     "text": "2-5 days",
+     "detail": "YS3 4-5d; YS4 3-4d (non-Gemini); WGQ2 3-4d (non-Gemini); WGQ5 2-3d (non-Gemini)"
+    },
+    {
+     "src": "KN",
+     "lo": 2.82,
+     "hi": 2.82,
+     "text": "2.8 days avg",
+     "detail": "WGQ2 and WGQ5 4-5d; Yangshan about 2d. Yangshan Northbund terminal opened 10 Dec"
+    },
+    {
+     "src": "LL",
+     "lo": 2,
+     "hi": 2,
+     "text": "~2.0 days",
+     "detail": "WGQ2 quay works restrict ~150m of berth"
+    },
+    {
+     "src": "PC",
+     "lo": 1.08,
+     "hi": 1.08,
+     "text": "1.1 days median",
+     "detail": "Medium congestion, no long-tail flag"
+    },
+    {
+     "src": "SEKO",
+     "lo": 3,
+     "hi": 4,
+     "text": "3-4 days",
+     "detail": "WGQ2 ~4d; WGQ5 ~3d; YS12 3-4d"
+    }
+   ]
+  },
+  {
+   "port": "Ningbo",
+   "region": "North China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 1,
+     "hi": 2,
+     "text": "1-2 days",
+     "detail": "YZCT, NBCT, NBSCT, NDCT 1d; NBTCT and MSICT 1-2d"
+    },
+    {
+     "src": "KN",
+     "lo": 1.28,
+     "hi": 1.28,
+     "text": "1.3 days avg",
+     "detail": "1-3d by terminal; bunching may push to 2-3d"
+    },
+    {
+     "src": "LL",
+     "lo": 1.5,
+     "hi": 1.5,
+     "text": "~1.5 days",
+     "detail": "Dredging and high yard use slow handling"
+    },
+    {
+     "src": "SEKO",
+     "lo": 2,
+     "hi": 2,
+     "text": "~2 days",
+     "detail": "MSICT ~2d; YZCT ~2d"
+    }
+   ]
+  },
+  {
+   "port": "Qingdao",
+   "region": "North China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 2.5,
+     "hi": 3,
+     "text": "2.5-3 days",
+     "detail": "QQCT 3d; QQCTU 2.5d; QQCTN 3d"
+    },
+    {
+     "src": "KN",
+     "lo": 2.09,
+     "hi": 2.09,
+     "text": "2.1 days avg",
+     "detail": "34.5h wind closure; high reefer yard density"
+    },
+    {
+     "src": "SEKO",
+     "lo": 2,
+     "hi": 3,
+     "text": "2-3 days",
+     "detail": "QQCTU"
+    }
+   ]
+  },
+  {
+   "port": "Busan",
+   "region": "North Asia",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0.1,
+     "hi": 1,
+     "text": "3-24 hours",
+     "detail": "PNIT 8h; HPNT 24h; PNC 10h; GWCT 3h"
+    },
+    {
+     "src": "KN",
+     "lo": 1,
+     "hi": 1,
+     "text": "1.0 day avg",
+     "detail": "Wind closures; yard 83-84%"
+    },
+    {
+     "src": "SEKO",
+     "lo": 1.5,
+     "hi": 2,
+     "text": "1.5-2 days",
+     "detail": "BNCT"
+    }
+   ]
+  },
+  {
+   "port": "Kaohsiung",
+   "region": "Taiwan",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0,
+     "hi": 0.33,
+     "text": "< 8 hours",
+     "detail": ""
+    },
+    {
+     "src": "LL",
+     "lo": 1,
+     "hi": 1,
+     "text": "~1 day",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Xiamen",
+   "region": "South China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0,
+     "hi": 0,
+     "text": "normal",
+     "detail": "Port situation normal"
+    }
+   ]
+  },
+  {
+   "port": "Yantian",
+   "region": "South China",
+   "bigShip": true,
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 1,
+     "hi": 5,
+     "text": "1-5 days",
+     "detail": "Ships over 300m 4-5d; under 300m 1d"
+    },
+    {
+     "src": "LL",
+     "lo": 2.5,
+     "hi": 2.5,
+     "text": "~2.5 days",
+     "detail": "No real change on the week"
+    },
+    {
+     "src": "PC",
+     "lo": 1.21,
+     "hi": 1.21,
+     "text": "1.2 days median",
+     "detail": "Medium congestion"
+    },
+    {
+     "src": "SEKO",
+     "lo": 2,
+     "hi": 5,
+     "text": "2-5 days",
+     "detail": "Mega-vessels 4-5d; under 330m 2-3d"
+    }
+   ]
+  },
+  {
+   "port": "Shekou",
+   "region": "South China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 2,
+     "hi": 3,
+     "text": "2-3 days",
+     "detail": ""
+    },
+    {
+     "src": "KN",
+     "lo": 2.08,
+     "hi": 2.08,
+     "text": "2.1 days avg",
+     "detail": "Laden yard above 90%"
+    },
+    {
+     "src": "PC",
+     "lo": 1,
+     "hi": 1,
+     "text": "1.0 day median",
+     "detail": ""
+    },
+    {
+     "src": "SEKO",
+     "lo": 1,
+     "hi": 1.5,
+     "text": "1-1.5 days",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Nansha",
+   "region": "South China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 2,
+     "hi": 4,
+     "text": "2-4 days",
+     "detail": "NICT 3-4d; GOCT 2-3.5d"
+    },
+    {
+     "src": "KN",
+     "lo": 1.78,
+     "hi": 1.78,
+     "text": "1.8 days avg",
+     "detail": "Severe berth and yard congestion"
+    },
+    {
+     "src": "PC",
+     "lo": 1.58,
+     "hi": 1.58,
+     "text": "1.6 days median",
+     "detail": ""
+    },
+    {
+     "src": "SEKO",
+     "lo": 1.5,
+     "hi": 2,
+     "text": "1.5-2 days",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Hong Kong",
+   "region": "South China",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0.5,
+     "hi": 1,
+     "text": "0.5-1 day",
+     "detail": ""
+    },
+    {
+     "src": "LL",
+     "lo": 1,
+     "hi": 1,
+     "text": "~1 day",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Haiphong",
+   "region": "Vietnam",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0,
+     "hi": 0,
+     "text": "normal",
+     "detail": "Priority berth for on-window vessels"
+    }
+   ]
+  },
+  {
+   "port": "Cai Mep",
+   "region": "Vietnam",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0,
+     "hi": 0,
+     "text": "normal",
+     "detail": "Priority berth for on-window vessels"
+    },
+    {
+     "src": "KN",
+     "lo": 0,
+     "hi": 0,
+     "text": "0 days (CMIT)",
+     "detail": "GML congested; off-window arrivals may wait 3-4d"
+    },
+    {
+     "src": "SEKO",
+     "lo": 2,
+     "hi": 4,
+     "text": "~2 days",
+     "detail": "GML; off-window up to 4d"
+    }
+   ]
+  },
+  {
+   "port": "Laem Chabang",
+   "region": "SE Asia",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0,
+     "hi": 1,
+     "text": "< 24 hours",
+     "detail": "Thailand, Gemini protected on window"
+    },
+    {
+     "src": "KN",
+     "lo": 1,
+     "hi": 1,
+     "text": "1.0 day avg",
+     "detail": "Year-end inland transport pressure"
+    }
+   ]
+  },
+  {
+   "port": "Port Klang",
+   "region": "SE Asia",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 1,
+     "hi": 3.3,
+     "text": "1-3.3 days",
+     "detail": "Westport 24-80h; Northport 24h"
+    },
+    {
+     "src": "KN",
+     "lo": 1.48,
+     "hi": 1.48,
+     "text": "1.5 days avg",
+     "detail": "Yard 85-90%; temporary berth closures"
+    },
+    {
+     "src": "LL",
+     "lo": 2,
+     "hi": 2,
+     "text": "~2 days",
+     "detail": ""
+    },
+    {
+     "src": "SEKO",
+     "lo": 2,
+     "hi": 2,
+     "text": "~2 days",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Tanjung Pelepas",
+   "region": "SE Asia",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 0,
+     "hi": 0,
+     "text": "nil",
+     "detail": "Gemini and non-Gemini"
+    },
+    {
+     "src": "SEKO",
+     "lo": 1,
+     "hi": 1,
+     "text": "~1 day",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Singapore",
+   "region": "SE Asia",
+   "reports": [
+    {
+     "src": "HL",
+     "lo": 2.5,
+     "hi": 2.5,
+     "text": "2.5 days",
+     "detail": ""
+    },
+    {
+     "src": "KN",
+     "lo": 1.35,
+     "hi": 1.35,
+     "text": "1.4 days avg",
+     "detail": "High berth demand and transshipment"
+    },
+    {
+     "src": "SEKO",
+     "lo": 2,
+     "hi": 2,
+     "text": "~2 days",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "New York",
+   "region": "US East Coast",
+   "reports": [
+    {
+     "src": "KN",
+     "lo": 1.18,
+     "hi": 1.18,
+     "text": "1.2 days avg",
+     "detail": "Strong imports; drayage congestion"
+    }
+   ]
+  },
+  {
+   "port": "Savannah",
+   "region": "US East Coast",
+   "reports": [
+    {
+     "src": "KN",
+     "lo": 2,
+     "hi": 2,
+     "text": "2.0 days avg",
+     "detail": "Periodic vessel queues"
+    }
+   ]
+  }
+ ]
+}
