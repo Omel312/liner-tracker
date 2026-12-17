@@ -1,6 +1,6 @@
 {
  "updated": "17 Dec 2026",
- "note": "Reported vessel berth waiting times, as published by carriers, forwarders and analytics firms. Each figure is the publisher's own; nothing is averaged or invented. Terminal and ship-size splits are kept because port-wide averages hide them. Region-wide statements (marked as such) are shown but kept out of \"Range now\".",
+ "note": "Reported vessel berth waiting times, as published by carriers, forwarders and analytics firms. Each figure is the publisher's own; nothing is averaged or invented. Terminal and ship-size splits are kept because port-wide averages hide them. Only publications updated at least every two weeks are used; monthly, quarterly and one-off statements are left out.",
  "sources": [
   {
    "id": "HL",
@@ -19,15 +19,6 @@
    "period": "9-15 Dec 2026",
    "method": "7-day average vessel waiting time per port",
    "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-09-12-2026"
-  },
-  {
-   "id": "YML",
-   "name": "Yang Ming",
-   "type": "carrier",
-   "date": "2026-12-11",
-   "period": "Investor call 11 Dec",
-   "method": "Management comment, region-level only (East China, South China, Singapore, Port Klang), not per terminal",
-   "url": "https://finance.biggo.com/quote/2609.TW/earnings-call/TW_2609.TW_2026-12-11"
   },
   {
    "id": "LL",
@@ -55,15 +46,6 @@
    "period": "Week 49 update",
    "method": "Forwarder-reported waits per terminal",
    "url": "https://www.sekologistics.com/hk-en/resources/asia-supply-chain-weather-center-live-port-freight-updates/"
-  },
-  {
-   "id": "NNR",
-   "name": "NNR Global Logistics",
-   "type": "forwarder",
-   "date": "2026-12-04",
-   "period": "November overview",
-   "method": "Forwarder monthly review; vessel delay by trade, not berth wait",
-   "url": "https://www.nnrglobal.com/insight/global-port-congestion-november-overview-december-outlook/"
   }
  ],
  "ports": [
@@ -77,14 +59,6 @@
      "hi": 5,
      "text": "2-5 days",
      "detail": "YS3 4-5d; YS4 3-4d (non-Gemini); WGQ2 3-4d (non-Gemini); WGQ5 2-3d (non-Gemini)"
-    },
-    {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: East China. Expected to last until after Lunar New Year",
-     "regional": true
     },
     {
      "src": "KN",
@@ -113,13 +87,6 @@
      "hi": 4,
      "text": "3-4 days",
      "detail": "WGQ2 ~4d; WGQ5 ~3d; YS12 3-4d"
-    },
-    {
-     "src": "NNR",
-     "lo": 3,
-     "hi": 5,
-     "text": "3-5 days delay",
-     "detail": "Long-haul services in November; intra-Asia 2-3d. Similar expected in December"
     }
    ]
   },
@@ -133,14 +100,6 @@
      "hi": 2,
      "text": "1-2 days",
      "detail": "YZCT, NBCT, NBSCT, NDCT 1d; NBTCT and MSICT 1-2d"
-    },
-    {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: East China. Expected to last until after Lunar New Year",
-     "regional": true
     },
     {
      "src": "KN",
@@ -265,14 +224,6 @@
      "detail": "Ships over 300m 4-5d; under 300m 1d"
     },
     {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: South China. Expected to last until after Lunar New Year",
-     "regional": true
-    },
-    {
      "src": "LL",
      "lo": 2.5,
      "hi": 2.5,
@@ -305,14 +256,6 @@
      "hi": 3,
      "text": "2-3 days",
      "detail": ""
-    },
-    {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: South China. Expected to last until after Lunar New Year",
-     "regional": true
     },
     {
      "src": "KN",
@@ -354,14 +297,6 @@
      "hi": 4,
      "text": "2-4 days",
      "detail": "NICT 3-4d; GOCT 2-3.5d"
-    },
-    {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: South China. Expected to last until after Lunar New Year",
-     "regional": true
     },
     {
      "src": "KN",
@@ -485,14 +420,6 @@
      "detail": "Westport 24-80h; Northport 24h"
     },
     {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: Port Klang. Expected to last until after Lunar New Year",
-     "regional": true
-    },
-    {
      "src": "KN",
      "lo": 1.48,
      "hi": 1.48,
@@ -545,14 +472,6 @@
      "hi": 2.5,
      "text": "2.5 days",
      "detail": ""
-    },
-    {
-     "src": "YML",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Region-level: Singapore. Expected to last until after Lunar New Year",
-     "regional": true
     },
     {
      "src": "KN",
