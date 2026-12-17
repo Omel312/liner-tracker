@@ -273,9 +273,8 @@ table.pwg td .f{font-weight:700;white-space:nowrap}
 table.pwg td .f.hot{color:var(--red)}table.pwg td .f.mid{color:#b35309}table.pwg td .f.ok{color:var(--green)}
 table.pwg td .dtl{display:block;color:var(--muted);font-size:10.5px;line-height:1.35;margin-top:2px;max-width:220px}
 table.pwg td.rg{font-weight:800;white-space:nowrap}
-.pw-flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.pw-flt button{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
-.pw-flt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pw-seg{margin-bottom:12px}
+#pwait .pw-seg button{font-size:12px;padding:6px 10px}
 .pw-note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 .pw-type{display:inline-block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 5px;border-radius:3px;background:#eef3f8;color:#5d8fb8;margin-top:2px}
 .pw-type.carrier{background:#e7f4ec;color:#1d8a4e}
@@ -1164,7 +1163,7 @@ var S=(PW.sources||[]).slice().sort(function(a,b){return b.date<a.date?-1:1;});v
 var regs=["All"];(PW.ports||[]).forEach(function(p){if(regs.indexOf(p.region)<0)regs.push(p.region);});
 var ports=(PW.ports||[]).filter(function(p){return FLT==="All"||p.region===FLT;});
 var h="<div class=\"cong-h\"><span class=\"ico\">\u23f1</span><span class=\"ti\">Port watch \u2014 reported berth waiting, by source</span><span class=\"hint\">"+esc(S.length)+" publishers \u00b7 compiled "+esc(PW.updated)+"</span></div><div class=\"cong-body\">";
-h+="<div class=\"pw-flt\">"+regs.map(function(r){return "<button data-r=\""+esc(r)+"\" class=\""+(r===FLT?"on":"")+"\">"+esc(r)+"</button>";}).join("")+"</div>";
+h+="<div class=\"lbl\">Region</div><div class=\"seg pw-seg\">"+regs.map(function(r){return "<button data-r=\""+esc(r)+"\" class=\""+(r===FLT?"active":"")+"\">"+esc(r)+"</button>";}).join("")+"</div>";
 h+="<div class=\"pw-wrap\"><table class=\"pwg\"><thead><tr><th>Port</th><th>Range now<span class=\"dt\">sources \u2264 10 days old</span></th>";
 S.forEach(function(s){var a=age(s.date);h+="<th class=\""+(fresh(s)?"":"old")+"\"><a href=\""+esc(s.url)+"\" target=\"_blank\" rel=\"noopener\" title=\""+esc(s.method)+"\">"+esc(s.name)+"</a><span class=\"dt\">"+esc(s.period)+" \u00b7 "+(a==null?"":(a===0?"today":(a+"d old")))+"</span><span class=\"pw-type "+esc(s.type)+"\">"+esc(s.type)+"</span></th>";});
 h+="</tr></thead><tbody>";
@@ -1176,7 +1175,7 @@ S.forEach(function(s){var r=by[s.id];if(!r){h+="<td class=\""+(fresh(s)?"":"old"
 h+="</tr>";});
 h+="</tbody></table></div><div class=\"pw-note\">"+esc(PW.note)+" Faded columns are older than 10 days and are left out of \u201cRange now\u201d. Hover a source name for how it measures.</div></div>";
 el.innerHTML=h;el.style.display="";
-[].forEach.call(el.querySelectorAll(".pw-flt button"),function(b){b.onclick=function(){FLT=b.getAttribute("data-r");render();};});
+[].forEach.call(el.querySelectorAll(".pw-seg button"),function(b){b.onclick=function(){FLT=b.getAttribute("data-r");render();};});
 }
 fetch("portwait.json?t="+Date.now()).then(function(r){return r.json();}).then(function(j){PW=j;render();try{if(window.renderCongestion)window.renderCongestion();}catch(e){}}).catch(function(){});
 })();
