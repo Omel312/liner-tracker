@@ -614,7 +614,7 @@ CONGLIST.push({name:p.name,q:q,prevQ:prev?prev[5]:null,aShips:last[1],aTeu:last[
 CONGLIST.sort(function(a,b){return b.q-a.q;});
 }
 function renderCongestion(){
-var el=document.getElementById("congestion");if(!el)return;
+var el=document.getElementById("congestion");if(!el)return;el.innerHTML=wxPanel();try{wxBind();}catch(e){}return;
 var C=window.CONGDATA;
 function K(v){return v==null?"\u2014":(v>=1000000?((v/1000000).toFixed(2)+"M"):(v>=1000?((Math.round(v/100)/10).toFixed(1)+"K"):String(Math.round(v))));}
 function IN(v){return v==null?"\u2014":String(Math.round(v));}
@@ -1169,7 +1169,7 @@ h+="<div class=\"pw-wrap\"><table class=\"pwg\"><thead><tr><th>Port</th><th>Rang
 S.forEach(function(s){var a=age(s.date);h+="<th class=\""+(fresh(s)?"":"old")+"\"><a href=\""+esc(s.url)+"\" target=\"_blank\" rel=\"noopener\" title=\""+esc(s.method)+"\">"+esc(s.name)+"</a><span class=\"dt\">"+esc(s.period)+" \u00b7 "+(a==null?"":(a===0?"today":(a+"d old")))+"</span><span class=\"pw-type "+esc(s.type)+"\">"+esc(s.type)+"</span></th>";});
 h+="</tr></thead><tbody>";
 ports.forEach(function(p){var by={};p.reports.forEach(function(r){by[r.src]=r;});
-var fr=p.reports.filter(function(r){return SM[r.src]&&fresh(SM[r.src]);});
+var fr=p.reports.filter(function(r){return SM[r.src]&&fresh(SM[r.src])&&!r.regional;});
 var rg="\u2014";if(fr.length){var lo=Math.min.apply(null,fr.map(function(r){return r.lo;})),hi=Math.max.apply(null,fr.map(function(r){return r.hi;}));rg="<span class=\"f "+cls(hi)+"\">"+(lo===hi?fmt(lo):(fmt(lo)+"\u2013"+fmt(hi)))+" d</span>";}
 h+="<tr><td class=\"pn\">"+esc(p.port)+"<small>"+esc(p.region)+(p.bigShip?" \u00b7 big ships wait longer":"")+"</small></td><td class=\"rg\">"+rg+"</td>";
 S.forEach(function(s){var r=by[s.id];if(!r){h+="<td class=\""+(fresh(s)?"":"old")+"\"><span class=\"qm\">\u2014</span></td>";return;}h+="<td class=\""+(fresh(s)?"":"old")+"\"><span class=\"f "+cls(r.hi)+"\">"+esc(r.text)+"</span>"+(r.detail?"<span class=\"dtl\">"+esc(r.detail)+"</span>":"")+"</td>";});
