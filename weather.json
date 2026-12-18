@@ -1,16 +1,1 @@
-{
- "updated": "17 Dec 2026, 22:10 UTC — JMA active-cyclone feed + port/terminal advisories",
- "asOf": "2026-12-17",
- "sources": [
-  "JMA bosai typhoon feed (targetTc.json), read 2026-12-17 ~22:10Z: empty — no active western Pacific tropical cyclones.",
-  "WebSearch (Shanghai/Ningbo, Qingdao, Busan, China ports) for Dec 2026 closures, fog suspensions or strikes: none reported at tracked ports.",
-  "Kuehne+Nagel weekly port operational update (9-15 Dec 2026 edition): no closures at tracked ports.",
-  "SEKO Asia-Pacific Logistics Monitoring Center: newest update still Week 49 (1 Dec 2026) — stale, no current closures listed."
- ],
- "systems": [],
- "ports": {},
- "remarks": [
-  "No active tropical cyclones in the western Pacific (JMA, 17 Dec).",
-  "No port suspensions or closures reported at tracked ports — conditions normal."
- ]
-}
+{"updated":"18 Dec 2026, 20:11 UTC — JMA active-cyclone feed + port/terminal advisories","asOf":"2026-12-18","sources":["JMA bosai typhoon feed (targetTc.json), read 2026-12-18 ~20:10Z: empty — no active western Pacific tropical cyclones.","WebSearch (Shanghai/Ningbo, Qingdao, Busan, Xiamen, China ports) for Dec 2026 closures, fog suspensions or strikes: none reported at tracked ports.","Kuehne+Nagel weekly port operational update (9-15 Dec 2026 edition, newest found): no closures at tracked ports.","SEKO Asia-Pacific Logistics Monitoring Center: newest update still Week 49 (1 Dec 2026) — stale, no current closures listed."],"systems":[],"ports":{},"remarks":["No active tropical cyclones in the western Pacific (JMA, 18 Dec).","No port suspensions or closures reported at tracked ports — conditions normal."]}
