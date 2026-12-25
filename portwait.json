@@ -1,5 +1,5 @@
 {
- "updated": "18 Dec 2026",
+ "updated": "25 Dec 2026",
  "note": "Reported vessel berth waiting times, as published by carriers, forwarders and analytics firms. Each figure is the publisher's own; nothing is averaged or invented. Terminal and ship-size splits are kept because port-wide averages hide them. Only publications updated at least every two weeks are used; monthly, quarterly and one-off statements are left out.",
  "sources": [
   {
@@ -15,10 +15,10 @@
    "id": "KN",
    "name": "Kuehne+Nagel",
    "type": "forwarder",
-   "date": "2026-12-15",
-   "period": "9-15 Dec 2026",
+   "date": "2026-12-22",
+   "period": "16-22 Dec 2026",
    "method": "7-day average vessel waiting time per port",
-   "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-09-12-2026"
+   "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
   },
   {
    "id": "LL",
@@ -33,19 +33,19 @@
    "id": "PC",
    "name": "Portcast",
    "type": "analytics",
-   "date": "2026-12-08",
-   "period": "29 Nov - 5 Dec 2026",
-   "method": "AIS-based median (P50) waiting time",
-   "url": "https://www.portcast.io/blog/port-congestion-snapshot"
+   "date": "2026-12-20",
+   "period": "13-19 Dec 2026",
+   "method": "AIS-based median (P50) waiting time, per-port pages",
+   "url": "https://www.portcast.io/port-congestion"
   },
   {
-   "id": "SEKO",
-   "name": "SEKO Logistics",
+   "id": "OB",
+   "name": "Oceanbridge Shipping",
    "type": "forwarder",
-   "date": "2026-12-01",
-   "period": "Week 49 update",
-   "method": "Forwarder-reported waits per terminal",
-   "url": "https://www.sekologistics.com/hk-en/resources/asia-supply-chain-weather-center-live-port-freight-updates/"
+   "date": "2026-12-16",
+   "period": "16 Dec 2026 edition",
+   "method": "Forwarder-reported berth delays, fortnightly newsletter",
+   "url": "https://www.oceanbridge.com/view-from-the-bridge-161226/"
   }
  ],
  "ports": [
@@ -62,10 +62,10 @@
     },
     {
      "src": "KN",
-     "lo": 2.82,
-     "hi": 2.82,
-     "text": "2.8 days avg",
-     "detail": "WGQ2 and WGQ5 4-5d; Yangshan about 2d. Yangshan Northbund terminal opened 10 Dec"
+     "lo": 2.74,
+     "hi": 2.74,
+     "text": "2.7 days avg",
+     "detail": "Vessel bunching; high yard density; limited transfer between terminals"
     },
     {
      "src": "LL",
@@ -76,17 +76,10 @@
     },
     {
      "src": "PC",
-     "lo": 1.08,
-     "hi": 1.08,
+     "lo": 1.09,
+     "hi": 1.09,
      "text": "1.1 days median",
-     "detail": "Medium congestion, no long-tail flag"
-    },
-    {
-     "src": "SEKO",
-     "lo": 3,
-     "hi": 4,
-     "text": "3-4 days",
-     "detail": "WGQ2 ~4d; WGQ5 ~3d; YS12 3-4d"
+     "detail": "Medium congestion"
     }
    ]
   },
@@ -106,7 +99,7 @@
      "lo": 1.28,
      "hi": 1.28,
      "text": "1.3 days avg",
-     "detail": "1-3d by terminal; bunching may push to 2-3d"
+     "detail": "Bunching after North China disruptions; more strong wind may add delays"
     },
     {
      "src": "LL",
@@ -116,11 +109,18 @@
      "detail": "Dredging and high yard use slow handling"
     },
     {
-     "src": "SEKO",
-     "lo": 2,
-     "hi": 2,
-     "text": "~2 days",
-     "detail": "MSICT ~2d; YZCT ~2d"
+     "src": "PC",
+     "lo": 0.33,
+     "hi": 0.33,
+     "text": "0.33 days median",
+     "detail": "Low congestion"
+    },
+    {
+     "src": "OB",
+     "lo": 3,
+     "hi": 4,
+     "text": "3-4 days",
+     "detail": "Delay getting a berth"
     }
    ]
   },
@@ -137,17 +137,30 @@
     },
     {
      "src": "KN",
-     "lo": 2.09,
-     "hi": 2.09,
-     "text": "2.1 days avg",
-     "detail": "34.5h wind closure; high reefer yard density"
+     "lo": 2.48,
+     "hi": 2.48,
+     "text": "2.5 days avg",
+     "detail": "24h wind stoppage 13-15 Dec; congestion expected to last to end of week 52"
     },
     {
-     "src": "SEKO",
-     "lo": 2,
-     "hi": 3,
-     "text": "2-3 days",
-     "detail": "QQCTU"
+     "src": "PC",
+     "lo": 1.67,
+     "hi": 1.67,
+     "text": "1.7 days median",
+     "detail": "Medium congestion"
+    }
+   ]
+  },
+  {
+   "port": "Tianjin",
+   "region": "North China",
+   "reports": [
+    {
+     "src": "PC",
+     "lo": 0.08,
+     "hi": 0.08,
+     "text": "0.08 days median",
+     "detail": "Low congestion; Tianjin Xingang"
     }
    ]
   },
@@ -167,14 +180,14 @@
      "lo": 1,
      "hi": 1,
      "text": "1.0 day avg",
-     "detail": "Wind closures; yard 83-84%"
+     "detail": "Yard capacity restored after crane maintenance; more bunching expected"
     },
     {
-     "src": "SEKO",
-     "lo": 1.5,
-     "hi": 2,
-     "text": "1.5-2 days",
-     "detail": "BNCT"
+     "src": "PC",
+     "lo": 0.36,
+     "hi": 0.36,
+     "text": "0.36 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -195,6 +208,33 @@
      "hi": 1,
      "text": "~1 day",
      "detail": ""
+    },
+    {
+     "src": "KN",
+     "lo": 1,
+     "hi": 1,
+     "text": "1.0 day avg",
+     "detail": "Yard eased to about 55-60%"
+    },
+    {
+     "src": "PC",
+     "lo": 0.04,
+     "hi": 0.04,
+     "text": "0.04 days median",
+     "detail": "Low congestion"
+    }
+   ]
+  },
+  {
+   "port": "Taipei",
+   "region": "Taiwan",
+   "reports": [
+    {
+     "src": "PC",
+     "lo": 0.04,
+     "hi": 0.04,
+     "text": "0.04 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -208,6 +248,13 @@
      "hi": 0,
      "text": "normal",
      "detail": "Port situation normal"
+    },
+    {
+     "src": "PC",
+     "lo": 0.08,
+     "hi": 0.08,
+     "text": "0.08 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -232,17 +279,10 @@
     },
     {
      "src": "PC",
-     "lo": 1.21,
-     "hi": 1.21,
-     "text": "1.2 days median",
-     "detail": "Medium congestion"
-    },
-    {
-     "src": "SEKO",
-     "lo": 2,
-     "hi": 5,
-     "text": "2-5 days",
-     "detail": "Mega-vessels 4-5d; under 330m 2-3d"
+     "lo": 1.75,
+     "hi": 1.75,
+     "text": "1.8 days median (6-12 Dec)",
+     "detail": "Medium congestion. Newest reading Portcast has published for Yantian"
     }
    ]
   },
@@ -259,24 +299,17 @@
     },
     {
      "src": "KN",
-     "lo": 2.08,
-     "hi": 2.08,
-     "text": "2.1 days avg",
-     "detail": "Laden yard above 90%"
+     "lo": 1.9,
+     "hi": 1.9,
+     "text": "1.9 days avg",
+     "detail": "Laden yard above 90%; berth congestion"
     },
     {
      "src": "PC",
-     "lo": 1,
-     "hi": 1,
-     "text": "1.0 day median",
-     "detail": ""
-    },
-    {
-     "src": "SEKO",
-     "lo": 1,
-     "hi": 1.5,
-     "text": "1-1.5 days",
-     "detail": ""
+     "lo": 1.33,
+     "hi": 1.33,
+     "text": "1.3 days median",
+     "detail": "Medium congestion"
     },
     {
      "src": "LL",
@@ -300,24 +333,17 @@
     },
     {
      "src": "KN",
-     "lo": 1.78,
-     "hi": 1.78,
-     "text": "1.8 days avg",
-     "detail": "Severe berth and yard congestion"
+     "lo": 1.33,
+     "hi": 1.33,
+     "text": "1.3 days avg",
+     "detail": "Heavy berth congestion; GOCT yard limits discharge"
     },
     {
      "src": "PC",
      "lo": 1.58,
      "hi": 1.58,
-     "text": "1.6 days median",
-     "detail": ""
-    },
-    {
-     "src": "SEKO",
-     "lo": 1.5,
-     "hi": 2,
-     "text": "1.5-2 days",
-     "detail": ""
+     "text": "1.6 days median (29 Nov-5 Dec)",
+     "detail": "Kept from the older snapshot; no newer Nansha reading published"
     }
    ]
   },
@@ -338,6 +364,20 @@
      "hi": 1,
      "text": "~1 day",
      "detail": ""
+    },
+    {
+     "src": "KN",
+     "lo": 1.24,
+     "hi": 1.24,
+     "text": "1.2 days avg",
+     "detail": "Elevated congestion; schedule variability"
+    },
+    {
+     "src": "PC",
+     "lo": 0.08,
+     "hi": 0.08,
+     "text": "0.08 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -351,6 +391,13 @@
      "hi": 0,
      "text": "normal",
      "detail": "Priority berth for on-window vessels"
+    },
+    {
+     "src": "PC",
+     "lo": 0.08,
+     "hi": 0.08,
+     "text": "0.08 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -367,17 +414,10 @@
     },
     {
      "src": "KN",
-     "lo": 0,
-     "hi": 0,
-     "text": "0 days (CMIT)",
-     "detail": "GML congested; off-window arrivals may wait 3-4d"
-    },
-    {
-     "src": "SEKO",
-     "lo": 2,
-     "hi": 4,
-     "text": "~2 days",
-     "detail": "GML; off-window up to 4d"
+     "lo": 1,
+     "hi": 1.13,
+     "text": "1.0-1.1 days avg",
+     "detail": "CMIT 1.0d; Vung Tau 1.13d. Gemalink 18-24h; off-window arrivals may wait 3-4d"
     },
     {
      "src": "LL",
@@ -385,6 +425,13 @@
      "hi": 1,
      "text": "~1.0 day",
      "detail": "Some terminals above 90% yard; off-window waits up to 4d"
+    },
+    {
+     "src": "PC",
+     "lo": 0.04,
+     "hi": 0.04,
+     "text": "0.04 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -405,6 +452,13 @@
      "hi": 1,
      "text": "1.0 day avg",
      "detail": "Year-end inland transport pressure"
+    },
+    {
+     "src": "PC",
+     "lo": 0.14,
+     "hi": 0.14,
+     "text": "0.14 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -421,10 +475,10 @@
     },
     {
      "src": "KN",
-     "lo": 1.48,
-     "hi": 1.48,
-     "text": "1.5 days avg",
-     "detail": "Yard 85-90%; temporary berth closures"
+     "lo": 1.32,
+     "hi": 1.32,
+     "text": "1.3 days avg",
+     "detail": "Berth B24 back after 3-day closure; yard 85-90%"
     },
     {
      "src": "LL",
@@ -434,11 +488,11 @@
      "detail": ""
     },
     {
-     "src": "SEKO",
-     "lo": 2,
-     "hi": 2,
-     "text": "~2 days",
-     "detail": ""
+     "src": "PC",
+     "lo": 0.64,
+     "hi": 0.64,
+     "text": "0.64 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -454,11 +508,18 @@
      "detail": "Gemini and non-Gemini"
     },
     {
-     "src": "SEKO",
+     "src": "KN",
      "lo": 1,
      "hi": 1,
-     "text": "~1 day",
-     "detail": ""
+     "text": "1.0 day avg",
+     "detail": "Minor berth congestion"
+    },
+    {
+     "src": "PC",
+     "lo": 0.12,
+     "hi": 0.12,
+     "text": "0.12 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -475,17 +536,37 @@
     },
     {
      "src": "KN",
-     "lo": 1.35,
-     "hi": 1.35,
-     "text": "1.4 days avg",
-     "detail": "High berth demand and transshipment"
+     "lo": 2.17,
+     "hi": 2.17,
+     "text": "2.2 days avg",
+     "detail": "High year-end volumes; loading prioritised over discharge"
     },
     {
-     "src": "SEKO",
-     "lo": 2,
-     "hi": 2,
-     "text": "~2 days",
-     "detail": ""
+     "src": "PC",
+     "lo": 0.13,
+     "hi": 0.13,
+     "text": "0.13 days median",
+     "detail": "Low congestion"
+    }
+   ]
+  },
+  {
+   "port": "Colombo",
+   "region": "South Asia",
+   "reports": [
+    {
+     "src": "KN",
+     "lo": 1.17,
+     "hi": 1.17,
+     "text": "1.2 days avg",
+     "detail": "High transshipment volumes strain capacity"
+    },
+    {
+     "src": "PC",
+     "lo": 0.45,
+     "hi": 0.45,
+     "text": "0.45 days median",
+     "detail": "Low congestion"
     }
    ]
   },
@@ -495,10 +576,24 @@
    "reports": [
     {
      "src": "KN",
-     "lo": 1.18,
-     "hi": 1.18,
-     "text": "1.2 days avg",
-     "detail": "Strong imports; drayage congestion"
+     "lo": 1.08,
+     "hi": 1.08,
+     "text": "1.1 days avg",
+     "detail": "Operations manageable; winter weather may disrupt"
+    },
+    {
+     "src": "PC",
+     "lo": 0.12,
+     "hi": 0.12,
+     "text": "0.12 days median",
+     "detail": "Low congestion"
+    },
+    {
+     "src": "OB",
+     "lo": 0,
+     "hi": 0,
+     "text": "no delays",
+     "detail": ""
     }
    ]
   },
@@ -508,10 +603,77 @@
    "reports": [
     {
      "src": "KN",
-     "lo": 2,
-     "hi": 2,
-     "text": "2.0 days avg",
-     "detail": "Periodic vessel queues"
+     "lo": 1.86,
+     "hi": 1.86,
+     "text": "1.9 days avg",
+     "detail": "Localised vessel congestion"
+    },
+    {
+     "src": "PC",
+     "lo": 1.21,
+     "hi": 1.21,
+     "text": "1.2 days median",
+     "detail": "Medium congestion"
+    }
+   ]
+  },
+  {
+   "port": "Charleston",
+   "region": "US East Coast",
+   "reports": [
+    {
+     "src": "PC",
+     "lo": 0.56,
+     "hi": 0.56,
+     "text": "0.56 days median",
+     "detail": "Low congestion"
+    },
+    {
+     "src": "OB",
+     "lo": 0,
+     "hi": 0.5,
+     "text": "up to 12 hours",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Norfolk",
+   "region": "US East Coast",
+   "reports": [
+    {
+     "src": "PC",
+     "lo": 0.12,
+     "hi": 0.12,
+     "text": "0.12 days median",
+     "detail": "Low congestion"
+    },
+    {
+     "src": "OB",
+     "lo": 0,
+     "hi": 0,
+     "text": "no delays",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "port": "Houston",
+   "region": "US Gulf",
+   "reports": [
+    {
+     "src": "PC",
+     "lo": 0.21,
+     "hi": 0.21,
+     "text": "0.21 days median",
+     "detail": "Low congestion"
+    },
+    {
+     "src": "OB",
+     "lo": 0,
+     "hi": 0.13,
+     "text": "up to 3 hours",
+     "detail": ""
     }
    ]
   }
